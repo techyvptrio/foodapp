@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Canteen Demand Predictor</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background:linear-gradient(135deg,#1d2671,#c33764);
+color:white;
+}
+
+/* HEADER */
+
+header{
+text-align:center;
+padding:20px;
+font-size:32px;
+font-weight:bold;
+letter-spacing:2px;
+}
+
+/* CONTAINER */
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+padding:20px;
+}
+
+/* CARD DESIGN */
+
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+border-radius:15px;
+padding:25px;
+width:350px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+/* INPUT */
+
+select,input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:8px;
+border:none;
+}
+
+/* BUTTON */
+
+button{
+width:100%;
+padding:12px;
+background:#ff9800;
+border:none;
+border-radius:10px;
+font-size:16px;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff5722;
+}
+
+/* RESULT */
+
+.result{
+font-size:20px;
+margin-top:15px;
+text-align:center;
+font-weight:bold;
+}
+
+/* IMAGE SECTION */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+padding:30px;
+}
+
+.gallery img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:12px;
+transition:0.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.1);
+}
+
+footer{
+text-align:center;
+padding:15px;
+font-size:14px;
+opacity:0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+🍽 Smart Canteen Demand Predictor
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Predict Food Demand</h2>
+
+<label>Day of Week</label>
+<select id="day">
+<option>Monday</option>
+<option>Tuesday</option>
+<option>Wednesday</option>
+<option>Thursday</option>
+<option>Friday</option>
+<option>Saturday</option>
+<option>Sunday</option>
+</select>
+
+<label>Meal Time</label>
+<select id="meal">
+<option>Breakfast</option>
+<option>Lunch</option>
+<option>Dinner</option>
+</select>
+
+<label>Weather</label>
+<select id="weather">
+<option>Sunny</option>
+<option>Rainy</option>
+<option>Cloudy</option>
+</select>
+
+<label>Special Event</label>
+<select id="event">
+<option>No Event</option>
+<option>Festival</option>
+<option>College Event</option>
+<option>Sports Day</option>
+</select>
+
+<button onclick="predictDemand()">Predict Demand</button>
+
+<div class="result" id="result">
+Prediction will appear here
+</div>
+
+</div>
+
+<div class="card">
+<h2>Demand Analysis</h2>
+<canvas id="demandChart"></canvas>
+</div>
+
+</div>
+
+<!-- IMAGE GALLERY -->
+
+<section class="gallery">
+
+<img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5">
+<img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9">
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836">
+<img src="https://images.unsplash.com/photo-1506086679525-9c10b1a2c03b">
+
+<img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f">
+<img src="https://images.unsplash.com/photo-1481833761820-0509d3217039">
+<img src="https://images.unsplash.com/photo-1526318896980-cf78c088247c">
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836">
+
+</section>
+
+<footer>
+AI Based Food Demand Prediction System
+</footer>
+
+<script>
+
+/* SIMPLE DEMO PREDICTION */
+
+function predictDemand(){
+
+let day=document.getElementById("day").value;
+let meal=document.getElementById("meal").value;
+let weather=document.getElementById("weather").value;
+let event=document.getElementById("event").value;
+
+let demand=100;
+
+if(day=="Saturday"||day=="Sunday")
+demand-=20;
+
+if(meal=="Lunch")
+demand+=80;
+
+if(weather=="Rainy")
+demand+=40;
+
+if(event!="No Event")
+demand+=120;
+
+document.getElementById("result").innerHTML=
+"🍲 Expected Meals Needed: "+demand;
+
+updateChart(demand);
+
+}
+
+/* CHART */
+
+let chart;
+
+function updateChart(value){
+
+let data=[80,120,100,value];
+
+let ctx=document.getElementById("demandChart").getContext("2d");
+
+if(chart) chart.destroy();
+
+chart=new Chart(ctx,{
+type:'bar',
+data:{
+labels:['Breakfast','Lunch','Dinner','Predicted'],
+datasets:[{
+label:'Meals Demand',
+data:data
+}]
+}
+});
+
+}
+
+</script>
+
+</body>
+</html>
